@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu programa en 1 minuto · Colectivo23</title>
+  <meta name="description" content="Cuatro preguntas rápidas para encontrar el programa de Colectivo23 que mejor encaja contigo.">
+  <link rel="icon" href="../assets/logos/monograma-azul.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=EB+Garamond:ital,wght@1,500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --electric-blue: #0037ff;
+      --dark-blue: #001c95;
+      --graphite: #333535;
+      --gray: #8e8fa3;
+      --light-gray: #e2e2e2;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      background-color: var(--light-gray);
+      background-image: radial-gradient(rgba(142,143,163,.4) 1.1px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--graphite);
+      font-family: "Poppins", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex; flex-direction: column;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--electric-blue); }
+    a:hover { color: var(--dark-blue); }
+    :focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+    .serif { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-style: italic; font-weight: 500; letter-spacing: 0; }
+    .hl { display: inline-block; line-height: 1; padding: .02em .14em .1em; border-radius: 6px; background: var(--electric-blue); color: var(--white); }
+
+    /* Barra superior */
+    .top { background: linear-gradient(135deg, var(--electric-blue), var(--dark-blue)); color: var(--white); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+    .top img { width: 180px; height: auto; display: block; }
+    .top .mono { opacity: .9; text-align: right; }
+
+    /* Cuerpo */
+    main { flex: 1; }
+    .grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 56px; align-items: start; padding-top: 80px; padding-bottom: 80px; }
+    .intro { display: flex; flex-direction: column; gap: 16px; }
+    .intro .mono { color: var(--dark-blue); }
+    h1 { font-size: 52px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .intro p { font-size: 18px; line-height: 1.6; max-width: 40ch; }
+    .perks { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px; }
+    .perks li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45; }
+    .perks li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 999px; background: var(--electric-blue); transform: translateY(-1px); }
+
+    /* Tarjeta del quiz */
+    .card { background: var(--white); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 2px rgba(51,53,53,.08), 0 8px 24px rgba(142,143,163,.22); }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+    .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--electric-blue); cursor: pointer; min-height: 44px; }
+    .link-btn:hover { color: var(--dark-blue); }
+    .segs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .segs span { display: block; height: 6px; border-radius: 999px; background: var(--light-gray); transition: background-color .25s; }
+    .segs span.on { background: var(--electric-blue); }
+    .step { display: flex; flex-direction: column; gap: 16px; animation: in .3s ease both; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    h2 { font-size: 26px; font-weight: 700; line-height: 1.25; }
+    .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .opts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .opt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; background: var(--white); border: 1.5px solid var(--gray); border-radius: 14px; padding: 18px 20px; font: inherit; color: var(--graphite); cursor: pointer; min-height: 96px; transition: border-color .15s, transform .15s, box-shadow .15s; }
+    .opt:hover { border-color: var(--electric-blue); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,28,149,.12); }
+    .opt.sel { border-color: var(--electric-blue); box-shadow: inset 0 0 0 1px var(--electric-blue); }
+    .opt strong { font-size: 17px; font-weight: 600; }
+    .opt span { font-size: 14px; line-height: 1.45; }
+
+    /* Resultado */
+    .result { background: linear-gradient(135deg, var(--electric-blue), var(--dark-blue)); color: var(--white); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .result .name { font-size: 34px; font-weight: 800; line-height: 1.1; }
+    .result p { font-size: 16px; line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background-color .15s, color .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.solid { background: var(--white); color: var(--dark-blue); }
+    .btn.ghost { border-color: var(--white); color: var(--white); }
+    .btn.ghost:hover { background: var(--white); color: var(--dark-blue); }
+    .result :focus-visible { outline-color: var(--white); }
+    .alt { font-size: 15px; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--light-gray); }
+
+    footer { padding: 28px 0 36px; font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 36px; }
+      .card { padding: 22px; }
+      .opts, .opts.four { grid-template-columns: minmax(0, 1fr); }
+      .opt { min-height: 0; }
+      .result .name { font-size: 28px; }
+      .top img { width: 140px; }
+      .top .mono { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      .btn:hover, .opt:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="https://colectivo23.com" aria-label="Colectivo23"><img src="../assets/logos/logotipo-descriptor-blanco.svg" alt="Colectivo23"></a>
+      <span class="mono" id="badge">Beneficio para colaboradores</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap grid">
+      <section class="intro">
+        <span class="mono" id="kicker">Encuentra tu programa</span>
+        <h1>Tu programa en <span class="serif hl">1 minuto.</span></h1>
+        <p id="lead">Cuatro preguntas rápidas y te recomendamos por dónde empezar. Si prefieres, lo conversamos por WhatsApp.</p>
+        <ul class="perks">
+          <li>Programas 100% en vivo, con proyecto aplicado a tu trabajo.</li>
+          <li>Enseñan practitioners que hoy lideran IA, producto, growth y negocio en Latinoamérica.</li>
+          <li id="perk-empresa">Acceso preferencial gracias al convenio con tu empresa.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="step-label">
+        <div class="head">
+          <span class="mono" id="step-label" aria-live="polite"></span>
+          <button type="button" class="link-btn" id="back" hidden>← Atrás</button>
+        </div>
+        <div class="segs" id="segs" aria-hidden="true"></div>
+        <div id="stage"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="https://colectivo23.com">colectivo23.com</a>
+      <span>Formación de profesionales para profesionales.</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Configuración =====
+       Enlaces de cada botón. Cámbialos aquí cuando estén listos.
+       - PROGRAM_URLS: página de cada programa (si no hay, se usa DEFAULT_PROGRAM_URL).
+       - WHATSAPP_URL: enlace de WhatsApp de admisiones.
+       - Personalización por empresa: agrega ?empresa=Nombre a la URL. */
+    var DEFAULT_PROGRAM_URL = 'https://colectivo23.com';
+    var WHATSAPP_URL = 'https://colectivo23.com';
+    var PROGRAM_URLS = {
+      // 'AI Agent Building': 'https://colectivo23.com/...',
+    };
+
+    var QS = [
+      { q: '¿Dónde estás hoy en tu carrera?', opts: [
+        { label: 'Estoy despegando', hint: 'Quiero crecer rápido y tomar mejores decisiones.' },
+        { label: 'Lidero equipos', hint: 'Necesito seguir siendo relevante y mostrar resultados.' },
+        { label: 'Dirijo o asesoro', hint: 'Quiero expandir mi influencia en la organización.' } ] },
+      { q: '¿En qué área quieres especializarte?', opts: [
+        { label: 'Inteligencia artificial', hint: 'Agentes, gobierno y productos con IA.' },
+        { label: 'Producto y diseño', hint: 'Producto, servicios y estrategia de diseño.' },
+        { label: 'Growth y marketing', hint: 'Crecimiento, marca e influencia.' },
+        { label: 'Negocio e innovación', hint: 'Revenue, transformación e innovación.' } ] },
+      { q: '¿Qué necesitas de un programa?', opts: [
+        { label: 'Una base sólida', hint: 'Entender el tema y empezar con pie derecho.' },
+        { label: 'Aplicarlo ya', hint: 'Herramientas concretas para mi trabajo actual.' },
+        { label: 'Liderar el cambio', hint: 'Llevar esto a mi equipo u organización.' } ] },
+      { q: '¿Cuándo quieres empezar?', opts: [
+        { label: 'Este mes', hint: 'Estoy listo para inscribirme.' },
+        { label: 'En los próximos 3 meses', hint: 'Lo estoy planificando.' },
+        { label: 'Estoy explorando', hint: 'Primero quiero conocer cómo es.' } ] }
+    ];
+    // MAP[área][nivel] = [recomendado, alternativa]
+    var MAP = [
+      [['AI Digital Playgrounds', 'AI Research & Insights'], ['AI Agent Building', 'AI Project Management'], ['AI Governance', 'Advanced AI Product Management']],
+      [['Product Management', 'Service Design con IDEO'], ['AI Native Product Design', 'Behavioral Science & Design'], ['Strategic Design & Business', 'Advanced AI Product Management']],
+      [['Growth Marketing', 'Brand & Influencer Marketing'], ['Growth Intelligence', 'Brand & Influencer Marketing'], ['Brand & Influencer Marketing', 'Growth Intelligence']],
+      [['Revenue Operations (RevOps)', 'Behavioral Science & Design'], ['Revenue Operations (RevOps)', 'Innovation for Business Transformation'], ['Innovation for Business Transformation', 'Strategic Design & Business']]
+    ];
+    var CTA = ['Asegura tu cupo', 'Reserva tu lugar en la próxima cohorte', 'Ven a una open class gratis'];
+    var LEVEL = ['para construir una base sólida', 'para aplicarlo de inmediato', 'para liderar el cambio en tu organización'];
+
+    var state = { step: 0, answers: [null, null, null, null] };
+
+    var empresa = '';
+    try { empresa = (new URLSearchParams(location.search).get('empresa') || '').trim().slice(0, 60); } catch (e) {}
+    if (empresa) {
+      document.getElementById('badge').textContent = 'Beneficio para colaboradores de ' + empresa;
+      document.getElementById('kicker').textContent = 'Colectivo23 × ' + empresa;
+      document.getElementById('perk-empresa').textContent = 'Acceso preferencial gracias al convenio entre ' + empresa + ' y Colectivo23.';
+      document.title = 'Tu programa en 1 minuto · Colectivo23 × ' + empresa;
+    }
+
+    var $label = document.getElementById('step-label');
+    var $back = document.getElementById('back');
+    var $segs = document.getElementById('segs');
+    var $stage = document.getElementById('stage');
+
+    function el(tag, attrs, children) {
+      var n = document.createElement(tag);
+      for (var k in (attrs || {})) {
+        if (k === 'text') n.textContent = attrs[k];
+        else if (k === 'onclick') n.addEventListener('click', attrs[k]);
+        else n.setAttribute(k, attrs[k]);
+      }
+      (children || []).forEach(function (c) { n.appendChild(c); });
+      return n;
+    }
+
+    function recommendation() {
+      var a = state.answers;
+      var score = a[0] + a[2];
+      var tier = score <= 1 ? 0 : (score === 2 ? 1 : 2);
+      return { tier: tier, rec: MAP[a[1]][tier] };
+    }
+
+    function render(focus) {
+      var step = state.step;
+      var asking = step < QS.length;
+
+      $label.textContent = asking ? ('Pregunta ' + (step + 1) + ' de ' + QS.length) : 'Resultado';
+      $back.hidden = step === 0;
+      $segs.innerHTML = '';
+      for (var i = 0; i <= QS.length; i++) $segs.appendChild(el('span', i <= step ? { class: 'on' } : {}));
+      $stage.innerHTML = '';
+
+      if (asking) {
+        var Q = QS[step];
+        var opts = el('div', { class: 'opts' + (Q.opts.length === 4 ? ' four' : ''), role: 'group', 'aria-labelledby': 'q-title' });
+        Q.opts.forEach(function (o, idx) {
+          opts.appendChild(el('button', {
+            type: 'button',
+            class: 'opt' + (state.answers[step] === idx ? ' sel' : ''),
+            onclick: function () {
+              state.answers[step] = idx;
+              state.step = step + 1;
+              render(true);
+            }
+          }, [el('strong', { text: o.label }), el('span', { text: o.hint })]));
+        });
+        $stage.appendChild(el('div', { class: 'step' }, [el('h2', { id: 'q-title', tabindex: '-1', text: Q.q }), opts]));
+      } else {
+        var r = recommendation();
+        var name = r.rec[0];
+        var url = PROGRAM_URLS[name] || DEFAULT_PROGRAM_URL;
+        var why = 'Encaja con tu momento (' + QS[0].opts[state.answers[0]].label.toLowerCase() + '), con tu área y ' + LEVEL[r.tier] + '. 100% en vivo, con proyecto aplicado.';
+        var chips = el('div', { class: 'summary', 'aria-label': 'Tus respuestas' });
+        state.answers.forEach(function (a, i) { chips.appendChild(el('span', { class: 'chip', text: QS[i].opts[a].label })); });
+
+        var restart = el('button', { type: 'button', class: 'link-btn', text: 'Volver a empezar', onclick: function () {
+          state = { step: 0, answers: [null, null, null, null] };
+          render(true);
+        } });
+        restart.style.alignSelf = 'flex-start';
+
+        $stage.appendChild(el('div', { class: 'step' }, [
+          el('span', { class: 'mono', style: 'color: var(--dark-blue);', text: 'Tu programa recomendado' }),
+          el('div', { class: 'result' }, [
+            el('h2', { class: 'name', id: 'q-title', tabindex: '-1', text: name }),
+            el('p', { text: why }),
+            el('div', { class: 'actions' }, [
+              el('a', { class: 'btn solid', href: url, target: '_blank', rel: 'noopener', text: CTA[state.answers[3]] }),
+              el('a', { class: 'btn ghost', href: WHATSAPP_URL, target: '_blank', rel: 'noopener', text: 'Hablarlo por WhatsApp' })
+            ])
+          ]),
+          el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), el('strong', { text: r.rec[1] })]),
+          chips,
+          restart
+        ]));
+      }
+      if (focus) { var t = document.getElementById('q-title'); if (t) t.focus({ preventScroll: true }); }
+    }
+
+    $back.addEventListener('click', function () {
+      state.step = Math.max(0, state.step - 1);
+      render(true);
+    });
+
+    render(false);
+  </script>
+</body>
+</html>
