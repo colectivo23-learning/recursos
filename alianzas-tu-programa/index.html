@@ -293,7 +293,7 @@
         var chips = el('div', { class: 'summary', 'aria-label': 'Tus respuestas' });
         state.answers.forEach(function (a, i) { chips.appendChild(el('span', { class: 'chip', text: QS[i].opts[a].label })); });
 
-        var more = el('a', { class: 'link-btn', href: PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Ver más programas' });
+        var more = el('a', { class: 'link-btn', href: PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Ver todos los programas' });
         more.style.alignSelf = 'flex-start';
         more.style.display = 'inline-flex';
         more.style.alignItems = 'center';
