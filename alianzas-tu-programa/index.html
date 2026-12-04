@@ -152,15 +152,11 @@
 
   <script>
     /* ===== Configuración =====
-       Enlaces de cada botón. Cámbialos aquí cuando estén listos.
-       - PROGRAM_URLS: página de cada programa (si no hay, se usa DEFAULT_PROGRAM_URL).
-       - WHATSAPP_URL: enlace de WhatsApp de admisiones.
+       - INFO_URL: botón "Más información" (WhatsApp de admisiones).
+       - PROGRAMS_URL: enlace "Ver más programas".
        - Personalización por empresa: agrega ?empresa=Nombre a la URL. */
-    var DEFAULT_PROGRAM_URL = 'https://colectivo23.com';
-    var WHATSAPP_URL = 'https://colectivo23.com';
-    var PROGRAM_URLS = {
-      // 'AI Agent Building': 'https://colectivo23.com/...',
-    };
+    var INFO_URL = 'https://wa.link/brr9s3';
+    var PROGRAMS_URL = 'https://www.colectivo23.com/programas';
 
     var QS = [
       { q: '¿Dónde estás hoy en tu carrera?', opts: [
@@ -168,7 +164,7 @@
         { label: 'Lidero equipos', hint: 'Necesito seguir siendo relevante y mostrar resultados.' },
         { label: 'Dirijo o asesoro', hint: 'Quiero expandir mi influencia en la organización.' } ] },
       { q: '¿En qué área quieres especializarte?', opts: [
-        { label: 'Inteligencia artificial', hint: 'Agentes, gobierno y productos con IA.' },
+        { label: 'Inteligencia artificial', hint: 'Agentes, proyectos y productos con IA.' },
         { label: 'Producto y diseño', hint: 'Producto, servicios y estrategia de diseño.' },
         { label: 'Growth y marketing', hint: 'Crecimiento, marca e influencia.' },
         { label: 'Negocio e innovación', hint: 'Revenue, transformación e innovación.' } ] },
@@ -183,12 +179,11 @@
     ];
     // MAP[área][nivel] = [recomendado, alternativa]
     var MAP = [
-      [['AI Digital Playgrounds', 'AI Research & Insights'], ['AI Agent Building', 'AI Project Management'], ['AI Governance', 'Advanced AI Product Management']],
+      [['AI Digital Playgrounds', 'AI Research & Insights'], ['AI Agent Building', 'AI Project Management'], ['Advanced AI Product Management', 'AI Project Management']],
       [['Product Management', 'Service Design con IDEO'], ['AI Native Product Design', 'Behavioral Science & Design'], ['Strategic Design & Business', 'Advanced AI Product Management']],
       [['Growth Marketing', 'Brand & Influencer Marketing'], ['Growth Intelligence', 'Brand & Influencer Marketing'], ['Brand & Influencer Marketing', 'Growth Intelligence']],
       [['Revenue Operations (RevOps)', 'Behavioral Science & Design'], ['Revenue Operations (RevOps)', 'Innovation for Business Transformation'], ['Innovation for Business Transformation', 'Strategic Design & Business']]
     ];
-    var CTA = ['Asegura tu cupo', 'Reserva tu lugar en la próxima cohorte', 'Ven a una open class gratis'];
     var LEVEL = ['para construir una base sólida', 'para aplicarlo de inmediato', 'para liderar el cambio en tu organización'];
 
     var state = { step: 0, answers: [null, null, null, null] };
@@ -253,16 +248,15 @@
       } else {
         var r = recommendation();
         var name = r.rec[0];
-        var url = PROGRAM_URLS[name] || DEFAULT_PROGRAM_URL;
         var why = 'Encaja con tu momento (' + QS[0].opts[state.answers[0]].label.toLowerCase() + '), con tu área y ' + LEVEL[r.tier] + '. 100% en vivo, con proyecto aplicado.';
         var chips = el('div', { class: 'summary', 'aria-label': 'Tus respuestas' });
         state.answers.forEach(function (a, i) { chips.appendChild(el('span', { class: 'chip', text: QS[i].opts[a].label })); });
 
-        var restart = el('button', { type: 'button', class: 'link-btn', text: 'Volver a empezar', onclick: function () {
-          state = { step: 0, answers: [null, null, null, null] };
-          render(true);
-        } });
-        restart.style.alignSelf = 'flex-start';
+        var more = el('a', { class: 'link-btn', href: PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Ver más programas' });
+        more.style.alignSelf = 'flex-start';
+        more.style.display = 'inline-flex';
+        more.style.alignItems = 'center';
+        more.style.textDecoration = 'none';
 
         $stage.appendChild(el('div', { class: 'step' }, [
           el('span', { class: 'mono', style: 'color: var(--dark-blue);', text: 'Tu programa recomendado' }),
@@ -270,13 +264,12 @@
             el('h2', { class: 'name', id: 'q-title', tabindex: '-1', text: name }),
             el('p', { text: why }),
             el('div', { class: 'actions' }, [
-              el('a', { class: 'btn solid', href: url, target: '_blank', rel: 'noopener', text: CTA[state.answers[3]] }),
-              el('a', { class: 'btn ghost', href: WHATSAPP_URL, target: '_blank', rel: 'noopener', text: 'Hablarlo por WhatsApp' })
+              el('a', { class: 'btn solid', href: INFO_URL, target: '_blank', rel: 'noopener', text: 'Más información' })
             ])
           ]),
           el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), el('strong', { text: r.rec[1] })]),
           chips,
-          restart
+          more
         ]));
       }
       if (focus) { var t = document.getElementById('q-title'); if (t) t.focus({ preventScroll: true }); }
