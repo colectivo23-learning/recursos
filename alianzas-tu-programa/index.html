@@ -61,7 +61,7 @@
     .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
     .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--electric-blue); cursor: pointer; min-height: 44px; }
     .link-btn:hover { color: var(--dark-blue); }
-    .segs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .segs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
     .segs span { display: block; height: 6px; border-radius: 999px; background: var(--light-gray); transition: background-color .25s; }
     .segs span.on { background: var(--electric-blue); }
     .step { display: flex; flex-direction: column; gap: 16px; animation: in .3s ease both; }
@@ -75,6 +75,25 @@
     .opt.sel { border-color: var(--electric-blue); box-shadow: inset 0 0 0 1px var(--electric-blue); }
     .opt strong { font-size: 17px; font-weight: 600; }
     .opt span { font-size: 14px; line-height: 1.45; }
+
+    /* Formulario de datos */
+    .lead-form { display: flex; flex-direction: column; gap: 14px; }
+    .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field > label, .field > .lbl { font-size: 14px; font-weight: 600; }
+    .field input, .field select { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--gray); border-radius: 12px; font: inherit; font-size: 16px; color: var(--graphite); background: var(--white); }
+    .field input:focus, .field select:focus { border-color: var(--electric-blue); outline: none; box-shadow: 0 0 0 3px rgba(0,55,255,.15); }
+    .field.bad input, .field.bad select { border-color: #d0342c; }
+    .err { font-size: 13px; color: #d0342c; }
+    .phone { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 8px; }
+    .checks { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer; }
+    .check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--electric-blue); cursor: pointer; }
+    .check a { font-weight: 600; }
+    .submit { align-self: flex-start; background: var(--electric-blue); color: var(--white); margin-top: 4px; }
+    .submit:hover { background: var(--dark-blue); color: var(--white); }
+    .submit[disabled] { opacity: .6; cursor: progress; transform: none; }
+    .form-error { font-size: 14px; color: #d0342c; background: #fdecea; border-radius: 10px; padding: 10px 14px; }
 
     /* Resultado */
     .result { background: linear-gradient(135deg, var(--electric-blue), var(--dark-blue)); color: var(--white); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
@@ -107,6 +126,8 @@
       .card { padding: 22px; }
       .opts, .opts.four { grid-template-columns: minmax(0, 1fr); }
       .opts.five .opt:last-child { grid-column: auto; }
+      .row2 { grid-template-columns: minmax(0, 1fr); }
+      .phone { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); }
       .opt { min-height: 0; }
       .result .name { font-size: 28px; }
       .top img { width: 140px; }
@@ -169,6 +190,26 @@
     var INFO_URL = 'https://wa.link/brr9s3';
     var PROGRAMS_URL = 'https://www.colectivo23.com/programas';
 
+    // Formulario de HubSpot "Quiz alianzas" (portal 9053979). Los datos se envían a HubSpot; nada se guarda aquí.
+    var HS_SUBMIT_URL = 'https://api.hsforms.com/submissions/v3/integration/submit/9053979/ee40a36c-5284-4ad7-8c90-75451c7ce68d';
+    var CONSENTS = [
+      { id: 'c1', sub: 12058027, required: true,
+        html: 'He leído y acepto los <a href="https://9053979.fs1.hubspotusercontent-na1.net/hubfs/9053979/Documentos%20Web/2.%20Colectivo23%20-%20TyC%20VF.pdf" target="_blank" rel="noopener">Términos y Condiciones</a> y <a href="https://marketing.colectivo23.com/hubfs/colectivo23_Politica-de-Proteccion-de-Datos-Personales-2021.pdf" target="_blank" rel="noopener">Política de Privacidad</a>',
+        text: 'He leído y acepto los Términos y Condiciones y Política de Privacidad' },
+      { id: 'c2', sub: 11261116, required: false,
+        html: 'Autorizo a Colectivo23 a enviarme la información sobre sus programas especializados.',
+        text: 'Autorizo a Colectivo23 a enviarme la información sobre sus programas especializados.' },
+      { id: 'c3', sub: 38268029, required: false,
+        html: 'He leído y autorizo el tratamiento de mis datos para <a href="https://9053979.fs1.hubspotusercontent-na1.net/hubfs/9053979/Documentos%20Web/Finalidades%20Adicionales%20CO23.pdf" target="_blank" rel="noopener">Finalidades Adicionales</a>',
+        text: 'He leído y autorizo el tratamiento de mis datos para Finalidades Adicionales' }
+    ];
+    var COUNTRIES = [
+      ['Perú', '+51'], ['Argentina', '+54'], ['Bolivia', '+591'], ['Chile', '+56'], ['Colombia', '+57'],
+      ['Costa Rica', '+506'], ['Ecuador', '+593'], ['El Salvador', '+503'], ['España', '+34'], ['Estados Unidos', '+1'],
+      ['Guatemala', '+502'], ['Honduras', '+504'], ['México', '+52'], ['Nicaragua', '+505'], ['Panamá', '+507'],
+      ['Paraguay', '+595'], ['Puerto Rico', '+1'], ['Rep. Dominicana', '+1'], ['Uruguay', '+598'], ['Venezuela', '+58']
+    ];
+
     var QS = [
       { q: '¿Dónde estás hoy en tu carrera?', opts: [
         { label: 'Estoy despegando', hint: 'Quiero crecer rápido y tomar mejores decisiones.' },
@@ -226,7 +267,9 @@
     }); }); });
     var LEVEL = ['para construir una base sólida', 'para aplicarlo de inmediato', 'para liderar el cambio en tu organización'];
 
-    var state = { step: 0, answers: [null, null, null, null] };
+    var DATA_STEP = 4, RESULT_STEP = 5;
+    var state = { step: 0, answers: [null, null, null, null], submitted: false, sending: false, error: '',
+      form: { firstname: '', lastname: '', email: '', country: '+51', phone: '', c1: false, c2: false, c3: false }, bad: {} };
 
     var empresa = '';
     try { empresa = (new URLSearchParams(location.search).get('empresa') || '').trim().slice(0, 60); } catch (e) {}
@@ -261,17 +304,143 @@
       return { tier: tier, rec: MAP[a[1]][tier] };
     }
 
+    function field(name, label, type, attrs) {
+      var id = 'f-' + name;
+      var input = el('input', Object.assign({ id: id, name: name, type: type, value: state.form[name] }, attrs || {}));
+      input.addEventListener('input', function () { state.form[name] = input.value; });
+      var kids = [el('label', { for: id, text: label }), input];
+      if (state.bad[name]) kids.push(el('span', { class: 'err', id: id + '-err', text: state.bad[name] }));
+      if (state.bad[name]) input.setAttribute('aria-describedby', id + '-err');
+      return el('div', { class: 'field' + (state.bad[name] ? ' bad' : '') }, kids);
+    }
+
+    function renderForm() {
+      var f = state.form;
+      var select = el('select', { id: 'f-country', name: 'country', 'aria-label': 'Código de país' });
+      COUNTRIES.forEach(function (c) {
+        var o = el('option', { value: c[1], text: c[0] + ' ' + c[1] });
+        if (c[1] === f.country && (f.countryName ? f.countryName === c[0] : c[0] === 'Perú')) o.selected = true;
+        select.appendChild(o);
+      });
+      select.addEventListener('change', function () { f.country = select.value; f.countryName = select.options[select.selectedIndex].text.replace(/ \+\d+$/, ''); });
+      var tel = el('input', { id: 'f-phone', name: 'phone', type: 'tel', autocomplete: 'tel-national', inputmode: 'tel', value: f.phone });
+      tel.addEventListener('input', function () { f.phone = tel.value; });
+      var phoneKids = [el('label', { for: 'f-phone', text: 'Número de teléfono' }), el('div', { class: 'phone' }, [select, tel])];
+      if (state.bad.phone) phoneKids.push(el('span', { class: 'err', text: state.bad.phone }));
+
+      var checks = el('div', { class: 'checks' });
+      CONSENTS.forEach(function (c) {
+        var box = el('input', { type: 'checkbox', id: 'f-' + c.id });
+        box.checked = !!f[c.id];
+        box.addEventListener('change', function () { f[c.id] = box.checked; });
+        var txt = el('span'); txt.innerHTML = c.html + (c.required ? ' <span aria-hidden="true">*</span>' : '');
+        checks.appendChild(el('label', { class: 'check' + (state.bad[c.id] ? ' bad' : '') }, [box, txt]));
+        if (state.bad[c.id]) checks.appendChild(el('span', { class: 'err', text: state.bad[c.id] }));
+      });
+
+      var btn = el('button', { type: 'submit', class: 'btn submit', text: state.sending ? 'Enviando…' : 'Ver mi programa' });
+      if (state.sending) btn.disabled = true;
+
+      var form = el('form', { class: 'lead-form', novalidate: '' }, [
+        el('div', { class: 'row2' }, [
+          field('firstname', 'Nombres', 'text', { autocomplete: 'given-name' }),
+          field('lastname', 'Apellidos', 'text', { autocomplete: 'family-name' })
+        ]),
+        field('email', 'Correo electrónico', 'email', { autocomplete: 'email' }),
+        el('div', { class: 'field' + (state.bad.phone ? ' bad' : '') }, phoneKids),
+        checks
+      ]);
+      if (state.error) form.appendChild(el('p', { class: 'form-error', role: 'alert', text: state.error }));
+      form.appendChild(btn);
+      form.addEventListener('submit', function (e) { e.preventDefault(); submitLead(); });
+
+      $stage.appendChild(el('div', { class: 'step' }, [
+        el('h2', { id: 'q-title', tabindex: '-1', text: 'Un último paso para ver tu programa' }),
+        form
+      ]));
+    }
+
+    function validate() {
+      var f = state.form, bad = {};
+      if (!f.firstname.trim()) bad.firstname = 'Escribe tus nombres.';
+      if (!f.lastname.trim()) bad.lastname = 'Escribe tus apellidos.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) bad.email = 'Escribe un correo válido.';
+      var digits = f.phone.replace(/\D/g, '');
+      if (digits.length < 6 || digits.length > 15) bad.phone = 'Escribe un número de teléfono válido.';
+      CONSENTS.forEach(function (c) { if (c.required && !f[c.id]) bad[c.id] = 'Debes aceptar para continuar.'; });
+      state.bad = bad;
+      return Object.keys(bad).length === 0;
+    }
+
+    function submitLead() {
+      if (state.sending) return;
+      state.error = '';
+      if (!validate()) {
+        render(false);
+        var first = $stage.querySelector('.bad input, .check.bad input');
+        if (first) first.focus();
+        return;
+      }
+      var f = state.form;
+      var program = recommendation().rec[0];
+      var fields = [
+        { name: 'firstname', value: f.firstname.trim() },
+        { name: 'lastname', value: f.lastname.trim() },
+        { name: 'email', value: f.email.trim() },
+        { name: 'phone', value: f.country + ' ' + f.phone.replace(/[^\d]/g, '') },
+        { name: 'cul_es_el_programa_de_tu_inters', value: program }
+      ];
+      if (empresa) fields.push({ name: 'company', value: empresa });
+      var body = {
+        fields: fields,
+        context: { pageUri: location.href, pageName: document.title },
+        legalConsentOptions: { consent: {
+          consentToProcess: true,
+          text: CONSENTS[0].text,
+          communications: CONSENTS.map(function (c) { return { value: !!f[c.id], subscriptionTypeId: c.sub, text: c.text }; })
+        } }
+      };
+      var m = document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);
+      if (m) body.context.hutk = m[1];
+
+      state.sending = true;
+      render(false);
+      fetch(HS_SUBMIT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
+        .then(function (out) {
+          state.sending = false;
+          if (out.ok) {
+            state.submitted = true;
+            state.step = RESULT_STEP;
+            render(true);
+            return;
+          }
+          var errs = (out.j && out.j.errors) || [];
+          if (errs.some(function (e) { return /EMAIL/.test(e.errorType || ''); })) state.bad = { email: 'Revisa tu correo electrónico.' };
+          else if (errs.some(function (e) { return /PHONE/.test(e.errorType || '') || /phone/.test(e.message || ''); })) state.bad = { phone: 'Revisa tu número de teléfono.' };
+          else state.error = 'No pudimos enviar tus datos. Inténtalo de nuevo o escríbenos por WhatsApp.';
+          render(false);
+        })
+        .catch(function () {
+          state.sending = false;
+          state.error = 'No pudimos enviar tus datos. Revisa tu conexión e inténtalo de nuevo.';
+          render(false);
+        });
+    }
+
     function render(focus) {
       var step = state.step;
       var asking = step < QS.length;
 
-      $label.textContent = asking ? ('Pregunta ' + (step + 1) + ' de ' + QS.length) : 'Resultado';
-      $back.hidden = step === 0;
+      $label.textContent = asking ? ('Pregunta ' + (step + 1) + ' de ' + QS.length) : (step === DATA_STEP ? 'Tus datos' : 'Resultado');
+      $back.hidden = step === 0 || state.sending || (step === RESULT_STEP && state.submitted);
       $segs.innerHTML = '';
-      for (var i = 0; i <= QS.length; i++) $segs.appendChild(el('span', i <= step ? { class: 'on' } : {}));
+      for (var i = 0; i <= RESULT_STEP; i++) $segs.appendChild(el('span', i <= step ? { class: 'on' } : {}));
       $stage.innerHTML = '';
 
-      if (asking) {
+      if (step === DATA_STEP) {
+        renderForm();
+      } else if (asking) {
         var Q = QS[step];
         var opts = el('div', { class: 'opts' + (Q.opts.length === 4 ? ' four' : '') + (Q.opts.length === 5 ? ' four five' : ''), role: 'group', 'aria-labelledby': 'q-title' });
         Q.opts.forEach(function (o, idx) {
@@ -281,6 +450,7 @@
             onclick: function () {
               state.answers[step] = idx;
               state.step = step + 1;
+              if (state.step === DATA_STEP && state.submitted) state.step = RESULT_STEP;
               render(true);
             }
           }, [el('strong', { text: o.label }), el('span', { text: o.hint })]));
