@@ -257,6 +257,25 @@
       'AI Native Product Design': C23 + 'programas/ai-native-product-design',
       'AI Digital Playgrounds': C23 + 'programas/ai-digital-playgrounds'
     };
+
+    // Descripción de cada programa, tomada del inicio de su página en colectivo23.com (revisado: diciembre 2026).
+    var PROGRAM_DESC = {
+      'Product Management': 'De roadmap a impacto real. Aprende a identificar problemas con evidencia, construir producto sin depender de un equipo de desarrollo y hablar el idioma del C-Level.',
+      'Behavioral Science & Design': 'Diseña decisiones, no solo pantallas. Convierte la ciencia del comportamiento en intervenciones que cambian conductas, las escalas con IA y las defiendes con evidencia.',
+      'AI Agent Building': 'De la automatización a la implementación real. Aprende a diseñar y construir agentes IA que resuelven procesos reales con impacto medible.',
+      'Growth Marketing': 'Desarrolla el mindset para generar estrategias de crecimiento exponencial para empresas y startups, desde optimizar hasta escalar tu producto o servicio.',
+      'Service Design': 'Aprende sobre el proceso completo de diseño de servicios junto a IDEO, una de las consultoras más importantes del mundo.',
+      'RevOps Strategy & Execution': 'Aprende a transformar el caos operativo de Marketing, Ventas y Customer Success en un sistema unificado, predecible y escalable. La primera formación estructurada de RevOps para Latinoamérica.',
+      'AI Research & Insights': 'Aprende a investigar, analizar y generar insights accionables usando IA como copiloto. Diseña un workflow moderno de research que convierte información dispersa en decisiones verificables.',
+      'Strategic Design & Business': 'Integra el diseño con los objetivos del negocio más allá de la generación de ingresos. Logra impacto dentro de tus organizaciones.',
+      'Innovation for Business Transformation': 'Lidera iniciativas de innovación con impacto real y aplicabilidad inmediata. Desde la oportunidad estratégica a la ejecución; con criterio, tecnología y evidencia.',
+      'Growth Intelligence': 'Domina el nuevo marketing: sistemas de crecimiento inteligentes que combinan IA, automatización y creatividad estratégica.',
+      'Brand & Influencer Marketing': 'Deja de perseguir tendencias. Aprende a construir posicionamiento con evidencia, activar un programa de creators con criterio y defender el ROI de tu marca ante un comité directivo.',
+      'AI Project Management': 'Aprende a diseñar proyectos estratégicos, automatizar tareas operativas, monitorear indicadores clave y construir sistemas de gestión modernos que potencien la toma de decisiones durante todo el ciclo de vida del proyecto.',
+      'Advanced AI Product Management': 'El paso siguiente a Product Management: pasa de incorporar IA en tus tareas a liderar productos impulsados por IA.',
+      'AI Native Product Design': 'Diseña productos digitales con IA desde el primer día, no a ratos. Del problema al MVP funcional, validado con usuarios reales.',
+      'AI Digital Playgrounds': 'Deja de chatear con la IA. Ponla a trabajar. El espacio donde realmente construyes: agentes, investigación, reportería y vibecoding.'
+    };
     function programLink(name, cls) {
       return el('a', { class: cls, href: PROGRAM_URLS[name] || PROGRAMS_URL, target: '_blank', rel: 'noopener', text: name });
     }
@@ -484,7 +503,7 @@
       } else {
         var r = recommendation();
         var name = r.rec[0];
-        var why = 'Encaja con tu momento (' + QS[0].opts[state.answers[0]].label.toLowerCase() + '), con tu área y ' + LEVEL[r.tier] + '. 100% en vivo, con proyecto aplicado.';
+        var why = 'Encaja con tu momento (' + QS[0].opts[state.answers[0]].label.toLowerCase() + '), con tu área y ' + LEVEL[r.tier] + '.';
 
         var more = el('a', { class: 'link-btn', href: PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Ver todos los programas' });
         more.style.alignSelf = 'flex-start';
@@ -506,6 +525,8 @@
           el('div', { class: 'result' }, [
             el('h2', { class: 'name', id: 'q-title', tabindex: '-1', text: name }),
             el('p', { text: why }),
+            el('p', { text: 'Tu siguiente paso te lleva a tu futuro soñado: ' + (PROGRAM_DESC[name] || '') }),
+            el('p', { text: 'En Colectivo23 tenemos este programa dictado por expertos internacionales de empresas globales. Conoce más y accede a un beneficio especial:' }),
             el('div', { class: 'actions' }, [
               el('a', { class: 'btn solid', href: PROGRAM_URLS[name] || PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Más información' }),
               el('a', { class: 'btn ghost', href: SPECIALIST_URL, target: '_blank', rel: 'noopener', text: 'Conversar con un Especialista Educativo' })
