@@ -61,7 +61,7 @@
     .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
     .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--electric-blue); cursor: pointer; min-height: 44px; }
     .link-btn:hover { color: var(--dark-blue); }
-    .segs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .segs span { display: block; height: 6px; border-radius: 999px; background: var(--light-gray); transition: background-color .25s; }
     .segs span.on { background: var(--electric-blue); }
     .step { display: flex; flex-direction: column; gap: 16px; animation: in .3s ease both; }
@@ -113,6 +113,7 @@
     .alt-link { font-weight: 700; color: var(--electric-blue); text-underline-offset: 3px; }
     .alt-link:hover { color: var(--dark-blue); }
     .summary { display: flex; flex-wrap: wrap; gap: 8px; }
+    .res-links { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; }
     .chip { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--light-gray); }
 
     .wa { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: 64px; height: 64px; border-radius: 999px; background: #25d366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(18,140,70,.45); text-decoration: none; transition: transform .15s; }
@@ -458,7 +459,8 @@
       $label.textContent = asking ? ('Pregunta ' + (step + 1) + ' de ' + QS.length) : (step === DATA_STEP ? 'Descubre tus resultados' : 'Resultado');
       $back.hidden = step === 0 || state.sending || (step === RESULT_STEP && state.submitted);
       $segs.innerHTML = '';
-      for (var i = 0; i <= RESULT_STEP; i++) $segs.appendChild(el('span', i <= step ? { class: 'on' } : {}));
+      // Solo 4 rayitas, una por pregunta: el formulario y el resultado no cuentan como preguntas.
+      for (var i = 0; i < QS.length; i++) $segs.appendChild(el('span', i <= step ? { class: 'on' } : {}));
       $stage.innerHTML = '';
 
       if (step === DATA_STEP) {
@@ -492,6 +494,15 @@
         more.style.alignItems = 'center';
         more.style.textDecoration = 'none';
 
+        // Vuelve a la pregunta 1. Como ya dejó sus datos, al terminar pasa directo al resultado.
+        var again = el('button', { type: 'button', class: 'link-btn', text: '↺ Volver a hacer test', onclick: function () {
+          state.answers = [null, null, null, null];
+          state.step = 0;
+          render(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } });
+        var links = el('div', { class: 'res-links' }, [again, more]);
+
         $stage.appendChild(el('div', { class: 'step' }, [
           el('span', { class: 'mono', style: 'color: var(--dark-blue);', text: 'Tu programa recomendado' }),
           el('div', { class: 'result' }, [
@@ -503,7 +514,7 @@
           ]),
           el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), programLink(r.rec[1], 'alt-link')]),
           chips,
-          more
+          links
         ]));
       }
       if (focus) { var t = document.getElementById('q-title'); if (t) t.focus({ preventScroll: true }); }
