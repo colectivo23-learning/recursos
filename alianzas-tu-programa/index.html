@@ -456,7 +456,7 @@
       var step = state.step;
       var asking = step < QS.length;
 
-      $label.textContent = asking ? ('Pregunta ' + (step + 1) + ' de ' + QS.length) : (step === DATA_STEP ? 'Tus datos' : 'Resultado');
+      $label.textContent = asking ? ('Pregunta ' + (step + 1) + ' de ' + QS.length) : (step === DATA_STEP ? 'Descubre tus resultados' : 'Resultado');
       $back.hidden = step === 0 || state.sending || (step === RESULT_STEP && state.submitted);
       $segs.innerHTML = '';
       for (var i = 0; i <= RESULT_STEP; i++) $segs.appendChild(el('span', i <= step ? { class: 'on' } : {}));
