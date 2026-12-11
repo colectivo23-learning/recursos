@@ -107,6 +107,11 @@
     .btn.ghost:hover { background: var(--white); color: var(--dark-blue); }
     .result :focus-visible { outline-color: var(--white); }
     .alt { font-size: 15px; }
+    .prog-link { color: var(--white); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: rgba(255,255,255,.45); }
+    .prog-link:hover { color: var(--white); text-decoration-color: var(--white); }
+    .prog-link::after, .alt-link::after { content: " ↗"; font-size: .6em; vertical-align: .35em; }
+    .alt-link { font-weight: 700; color: var(--electric-blue); text-underline-offset: 3px; }
+    .alt-link:hover { color: var(--dark-blue); }
     .summary { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--light-gray); }
 
@@ -238,6 +243,29 @@
       'Innovation for Business Transformation', 'Growth Intelligence', 'Brand & Influencer Marketing',
       'AI Project Management', 'Advanced AI Product Management', 'AI Native Product Design', 'AI Digital Playgrounds'
     ];
+    // Página de cada programa en colectivo23.com
+    var C23 = 'https://www.colectivo23.com/';
+    var PROGRAM_URLS = {
+      'Product Management': C23 + 'rutas/product-management',
+      'Behavioral Science & Design': C23 + 'behavioral-economics-design',
+      'AI Agent Building': C23 + 'ai-agent-building',
+      'Growth Marketing': C23 + 'rutas/growth-marketing',
+      'Service Design': C23 + 'rutas/service-design',
+      'RevOps Strategy & Execution': C23 + 'programas/revops-strategy-execution',
+      'AI Research & Insights': C23 + 'programas/ai-research-insights',
+      'Strategic Design & Business': C23 + 'programas/strategic-design-y-business',
+      'Innovation for Business Transformation': C23 + 'programas/innovation-business-transformation',
+      'Growth Intelligence': C23 + 'growth-intelligence',
+      'Brand & Influencer Marketing': C23 + 'programas/brand-influencer-marketing',
+      'AI Project Management': C23 + 'programas/ai-project-management',
+      'Advanced AI Product Management': C23 + 'programas/advanced-ai-product-management',
+      'AI Native Product Design': C23 + 'programas/ai-native-product-design',
+      'AI Digital Playgrounds': C23 + 'programas/ai-digital-playgrounds'
+    };
+    function programLink(name, cls) {
+      return el('a', { class: cls, href: PROGRAM_URLS[name] || PROGRAMS_URL, target: '_blank', rel: 'noopener', text: name });
+    }
+
     // MAP[área][nivel] = [recomendado, alternativa]
     // Nivel: 0 = base sólida, 1 = aplicarlo ya, 2 = liderar el cambio.
     var MAP = [
@@ -264,6 +292,7 @@
     ];
     MAP.forEach(function (row) { row.forEach(function (pair) { pair.forEach(function (n) {
       if (PROGRAMAS.indexOf(n) < 0) console.warn('Programa no vigente en el quiz: ' + n);
+      if (!PROGRAM_URLS[n]) console.warn('Programa sin enlace: ' + n);
     }); }); });
     var LEVEL = ['para construir una base sólida', 'para aplicarlo de inmediato', 'para liderar el cambio en tu organización'];
 
@@ -472,13 +501,13 @@
         $stage.appendChild(el('div', { class: 'step' }, [
           el('span', { class: 'mono', style: 'color: var(--dark-blue);', text: 'Tu programa recomendado' }),
           el('div', { class: 'result' }, [
-            el('h2', { class: 'name', id: 'q-title', tabindex: '-1', text: name }),
+            el('h2', { class: 'name', id: 'q-title', tabindex: '-1' }, [programLink(name, 'prog-link')]),
             el('p', { text: why }),
             el('div', { class: 'actions' }, [
               el('a', { class: 'btn solid', href: INFO_URL, target: '_blank', rel: 'noopener', text: 'Más información' })
             ])
           ]),
-          el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), el('strong', { text: r.rec[1] })]),
+          el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), programLink(r.rec[1], 'alt-link')]),
           chips,
           more
         ]));
