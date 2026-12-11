@@ -100,6 +100,7 @@
     .result .name { font-size: 34px; font-weight: 800; line-height: 1.1; }
     .result p { font-size: 16px; line-height: 1.55; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
+    @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; text-align: center; line-height: 1.25; padding: 12px 20px; } }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background-color .15s, color .15s; }
     .btn:hover { transform: translateY(-1px); }
     .btn.solid { background: var(--white); color: var(--dark-blue); }
@@ -190,6 +191,7 @@
        - Personalización por empresa: agrega ?empresa=Nombre a la URL. */
     var INFO_URL = 'https://wa.link/brr9s3';
     var PROGRAMS_URL = 'https://www.colectivo23.com/programas';
+    var SPECIALIST_URL = 'https://wa.link/brr9s3'; // botón "Conversar con un Especialista Educativo"
 
     // Formulario de HubSpot "Quiz alianzas" (portal 9053979). Los datos se envían a HubSpot; nada se guarda aquí.
     var HS_SUBMIT_URL = 'https://api.hsforms.com/submissions/v3/integration/submit/9053979/ee40a36c-5284-4ad7-8c90-75451c7ce68d';
@@ -508,7 +510,8 @@
             el('h2', { class: 'name', id: 'q-title', tabindex: '-1' }, [programLink(name, 'prog-link')]),
             el('p', { text: why }),
             el('div', { class: 'actions' }, [
-              el('a', { class: 'btn solid', href: INFO_URL, target: '_blank', rel: 'noopener', text: 'Más información' })
+              el('a', { class: 'btn solid', href: INFO_URL, target: '_blank', rel: 'noopener', text: 'Más información' }),
+              el('a', { class: 'btn ghost', href: SPECIALIST_URL, target: '_blank', rel: 'noopener', text: 'Conversar con un Especialista Educativo' })
             ])
           ]),
           el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), programLink(r.rec[1], 'alt-link')]),
