@@ -362,7 +362,7 @@
         if (state.bad[c.id]) checks.appendChild(el('span', { class: 'err', text: state.bad[c.id] }));
       });
 
-      var btn = el('button', { type: 'submit', class: 'btn submit', text: state.sending ? 'Enviando…' : 'Ver mi programa' });
+      var btn = el('button', { type: 'submit', class: 'btn submit', text: state.sending ? 'Enviando…' : '¡Ver mis resultados!' });
       if (state.sending) btn.disabled = true;
 
       var form = el('form', { class: 'lead-form', novalidate: '' }, [
