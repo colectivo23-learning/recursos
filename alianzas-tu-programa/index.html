@@ -547,8 +547,8 @@
             el('p', { text: 'Tu siguiente paso te lleva a tu futuro soñado: ' + (PROGRAM_DESC[name] || '') }),
             el('p', { text: 'En Colectivo23 tenemos este programa dictado por expertos internacionales de empresas globales. Conoce más y accede a un beneficio especial:' }),
             el('div', { class: 'actions' }, [
-              el('a', { class: 'btn ghost', href: PROGRAM_URLS[name] || PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Ver programa' }),
-              el('a', { class: 'btn solid', href: SPECIALIST_URL, target: '_blank', rel: 'noopener', text: 'Conversar con un Especialista Educativo' })
+              el('a', { class: 'btn solid', href: SPECIALIST_URL, target: '_blank', rel: 'noopener', text: 'Conversar con un Especialista Educativo' }),
+              el('a', { class: 'btn ghost', href: PROGRAM_URLS[name] || PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Ver programa' })
             ])
           ]),
           el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), programLink(r.rec[1], 'alt-link')]),
