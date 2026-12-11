@@ -99,8 +99,10 @@
     .result { background: linear-gradient(135deg, var(--electric-blue), var(--dark-blue)); color: var(--white); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
     .result .name { font-size: 34px; font-weight: 800; line-height: 1.1; }
     .result p { font-size: 16px; line-height: 1.55; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
-    @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; text-align: center; line-height: 1.25; padding: 12px 20px; } }
+    .actions { display: flex; gap: 10px; padding-top: 6px; }
+    .actions .btn { flex: 1 1 auto; text-align: center; line-height: 1.25; padding: 12px 20px; }
+    .actions .btn.solid { flex: none; white-space: nowrap; }
+    @media (max-width: 520px) { .actions .btn, .actions .btn.solid { flex: 1 1 0; white-space: normal; font-size: 14px; padding: 10px 12px; border-radius: 14px; } }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background-color .15s, color .15s; }
     .btn:hover { transform: translateY(-1px); }
     .btn.solid { background: var(--white); color: var(--dark-blue); }
