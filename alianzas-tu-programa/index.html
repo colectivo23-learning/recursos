@@ -111,7 +111,8 @@
     .alt-link::after { content: " ↗"; font-size: .6em; vertical-align: .35em; }
     .alt-link { font-weight: 700; color: var(--electric-blue); text-underline-offset: 3px; }
     .alt-link:hover { color: var(--dark-blue); }
-    .res-links { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; }
+    .res-links { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; justify-content: space-between; }
+    @media (max-width: 420px) { .res-links { flex-direction: column; align-items: flex-start; gap: 0; } .res-links .link-btn:last-child { align-self: flex-end !important; } }
 
     .wa { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: 64px; height: 64px; border-radius: 999px; background: #25d366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(18,140,70,.45); text-decoration: none; transition: transform .15s; }
     .wa:hover { transform: scale(1.06); color: #ffffff; }
