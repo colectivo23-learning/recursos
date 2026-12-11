@@ -112,9 +112,7 @@
     .prog-link::after, .alt-link::after { content: " ↗"; font-size: .6em; vertical-align: .35em; }
     .alt-link { font-weight: 700; color: var(--electric-blue); text-underline-offset: 3px; }
     .alt-link:hover { color: var(--dark-blue); }
-    .summary { display: flex; flex-wrap: wrap; gap: 8px; }
     .res-links { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; }
-    .chip { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--light-gray); }
 
     .wa { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: 64px; height: 64px; border-radius: 999px; background: #25d366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(18,140,70,.45); text-decoration: none; transition: transform .15s; }
     .wa:hover { transform: scale(1.06); color: #ffffff; }
@@ -306,6 +304,7 @@
 
     var $label = document.getElementById('step-label');
     var $back = document.getElementById('back');
+    var $head = $back.parentNode;
     var $segs = document.getElementById('segs');
     var $stage = document.getElementById('stage');
 
@@ -457,6 +456,8 @@
       var asking = step < QS.length;
 
       $label.textContent = asking ? ('Pregunta ' + (step + 1) + ' de ' + QS.length) : (step === DATA_STEP ? 'Descubre tus resultados' : 'Resultado');
+      // En el resultado no mostramos la etiqueta "Resultado" ni "Atrás".
+      $head.style.display = step === RESULT_STEP ? 'none' : '';
       $back.hidden = step === 0 || state.sending || (step === RESULT_STEP && state.submitted);
       $segs.innerHTML = '';
       // Solo 4 rayitas, una por pregunta: el formulario y el resultado no cuentan como preguntas.
@@ -485,8 +486,6 @@
         var r = recommendation();
         var name = r.rec[0];
         var why = 'Encaja con tu momento (' + QS[0].opts[state.answers[0]].label.toLowerCase() + '), con tu área y ' + LEVEL[r.tier] + '. 100% en vivo, con proyecto aplicado.';
-        var chips = el('div', { class: 'summary', 'aria-label': 'Tus respuestas' });
-        state.answers.forEach(function (a, i) { chips.appendChild(el('span', { class: 'chip', text: QS[i].opts[a].label })); });
 
         var more = el('a', { class: 'link-btn', href: PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Ver todos los programas' });
         more.style.alignSelf = 'flex-start';
@@ -513,7 +512,6 @@
             ])
           ]),
           el('p', { class: 'alt' }, [document.createTextNode('También encaja contigo: '), programLink(r.rec[1], 'alt-link')]),
-          chips,
           links
         ]));
       }
