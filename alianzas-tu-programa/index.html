@@ -160,7 +160,6 @@
         <ul class="perks">
           <li>Programas 100% en vivo, con proyecto aplicado a tu trabajo.</li>
           <li>Enseñan practitioners que hoy lideran IA, producto, diseño, growth y negocio en Latinoamérica.</li>
-          <li id="perk-empresa">Acceso preferencial gracias al convenio con tu empresa.</li>
         </ul>
       </section>
 
@@ -302,7 +301,6 @@
     var empresa = '';
     try { empresa = (new URLSearchParams(location.search).get('empresa') || '').trim().slice(0, 60); } catch (e) {}
     if (empresa) {
-      document.getElementById('perk-empresa').textContent = 'Acceso preferencial gracias al convenio entre ' + empresa + ' y Colectivo23.';
       document.title = 'Tu programa en 1 minuto · Colectivo23 × ' + empresa;
     }
 
