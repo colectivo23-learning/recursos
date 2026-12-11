@@ -155,7 +155,6 @@
   <main>
     <div class="wrap grid">
       <section class="intro">
-        <span class="mono" id="kicker">Encuentra tu programa</span>
         <h1>Tu programa en <span class="serif hl">1 minuto.</span></h1>
         <p id="lead">Cuatro preguntas rápidas y te recomendamos por dónde empezar. Si prefieres, lo conversamos por WhatsApp.</p>
         <ul class="perks">
@@ -303,7 +302,6 @@
     var empresa = '';
     try { empresa = (new URLSearchParams(location.search).get('empresa') || '').trim().slice(0, 60); } catch (e) {}
     if (empresa) {
-      document.getElementById('kicker').textContent = 'Colectivo23 × ' + empresa;
       document.getElementById('perk-empresa').textContent = 'Acceso preferencial gracias al convenio entre ' + empresa + ' y Colectivo23.';
       document.title = 'Tu programa en 1 minuto · Colectivo23 × ' + empresa;
     }
