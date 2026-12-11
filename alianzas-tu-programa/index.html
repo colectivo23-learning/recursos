@@ -108,9 +108,7 @@
     .btn.ghost:hover { background: var(--white); color: var(--dark-blue); }
     .result :focus-visible { outline-color: var(--white); }
     .alt { font-size: 15px; }
-    .prog-link { color: var(--white); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: rgba(255,255,255,.45); }
-    .prog-link:hover { color: var(--white); text-decoration-color: var(--white); }
-    .prog-link::after, .alt-link::after { content: " ↗"; font-size: .6em; vertical-align: .35em; }
+    .alt-link::after { content: " ↗"; font-size: .6em; vertical-align: .35em; }
     .alt-link { font-weight: 700; color: var(--electric-blue); text-underline-offset: 3px; }
     .alt-link:hover { color: var(--dark-blue); }
     .res-links { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; }
@@ -186,10 +184,8 @@
 
   <script>
     /* ===== Configuración =====
-       - INFO_URL: botón "Más información" (WhatsApp de admisiones).
        - PROGRAMS_URL: enlace "Ver más programas".
        - Personalización por empresa: agrega ?empresa=Nombre a la URL. */
-    var INFO_URL = 'https://wa.link/brr9s3';
     var PROGRAMS_URL = 'https://www.colectivo23.com/programas';
     var SPECIALIST_URL = 'https://wa.link/brr9s3'; // botón "Conversar con un Especialista Educativo"
 
@@ -507,10 +503,10 @@
         $stage.appendChild(el('div', { class: 'step' }, [
           el('span', { class: 'mono', style: 'color: var(--dark-blue);', text: 'Tu siguiente paso es...' }),
           el('div', { class: 'result' }, [
-            el('h2', { class: 'name', id: 'q-title', tabindex: '-1' }, [programLink(name, 'prog-link')]),
+            el('h2', { class: 'name', id: 'q-title', tabindex: '-1', text: name }),
             el('p', { text: why }),
             el('div', { class: 'actions' }, [
-              el('a', { class: 'btn solid', href: INFO_URL, target: '_blank', rel: 'noopener', text: 'Más información' }),
+              el('a', { class: 'btn solid', href: PROGRAM_URLS[name] || PROGRAMS_URL, target: '_blank', rel: 'noopener', text: 'Más información' }),
               el('a', { class: 'btn ghost', href: SPECIALIST_URL, target: '_blank', rel: 'noopener', text: 'Conversar con un Especialista Educativo' })
             ])
           ]),
